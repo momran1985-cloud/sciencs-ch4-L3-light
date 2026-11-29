@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الهرمونات النباتية والانتحاء الضوئي: تجارب داروين والعلماء - إعداد المعلم: محمد عمران</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* إعدادات الخط والاتجاه العام للمحاكاة */
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #15803d;
+            border-radius: 4px;
+        }
+
+        /* تنسيق أزرار التجارب النشطة */
+        .exp-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .exp-btn.active {
+            background: linear-gradient(to left, #15803d, #0f766e);
+            color: #ffffff;
+            border-color: #14532d;
+            box-shadow: 0 8px 16px -4px rgba(21, 128, 61, 0.35);
+            transform: translateY(-2px);
+        }
+
+        /* شريط التقدم الزمني للمحاكاة */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            height: 10px;
+            border-radius: 999px;
+            background: #cbd5e1;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #16a34a;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+            margin-top: -6px;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* حركة نبض لطيفة لمصدر الضوء */
+        @keyframes sunPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.07); }
+        }
+        .sun-pulse {
+            animation: sunPulse 2.4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- الترويسة الرئيسية (Header) -->
+    <header class="bg-gradient-to-l from-emerald-950 via-green-900 to-teal-900 text-white shadow-xl border-b-4 border-amber-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2.5 mb-2">
+                        <span class="bg-amber-400 text-emerald-950 text-xs font-black px-3 py-1 rounded-full shadow-sm">محاكاة تفاعلية</span>
+                        <span class="text-emerald-200 text-xs sm:text-sm font-bold">الهرمونات النباتية والانتحاء الضوئي</span>
+                        <span class="inline-flex items-center gap-1.5 bg-white/15 border border-amber-300/50 text-amber-200 text-xs sm:text-sm font-extrabold px-3.5 py-1 rounded-full shadow-sm">
+                            <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                            </svg>
+                            <span>إعداد المعلم: محمد عمران</span>
+                        </span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white">
+                        الهرمونات النباتية والانتحاء الضوئي: تجارب داروين والعلماء
+                    </h1>
+                    <p class="text-emerald-100/90 text-xs sm:text-sm mt-1.5 max-w-4xl leading-relaxed">
+                        استكشف كيف استعمل تشارلز داروين (عام ١٢٩٧هـ / ١٨٨٧م) براعم العشب النامية لاختبار تأثير الضوء من جانب واحد، وكيف كشفت تجارب الميكا والجيلاتين والآجار طبيعة «الرسول الكيميائي» وآلية استطالة الخلايا وانحناء الساق نحو الضوء.
+                    </p>
+                </div>
+
+                <!-- أزرار التحكم السريعة في الترويسة -->
+                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <button id="btn-play-pause" type="button" class="flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-black py-2.5 px-4 rounded-xl shadow-lg transition active:scale-95 text-xs sm:text-sm">
+                        <svg id="play-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
+                        </svg>
+                        <svg id="pause-icon" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                        </svg>
+                        <span id="btn-play-pause-text">إيقاف مؤقت</span>
+                    </button>
+
+                    <button id="btn-reset-all" type="button" class="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white font-bold py-2.5 px-4 rounded-xl border border-white/20 transition active:scale-95 text-xs sm:text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        <span>إعادة ضبط</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي للمحاكاة -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+        <!-- القسم ١: المختبر التفاعلي الحي لتجارب الانتحاء الضوئي -->
+        <section aria-label="المختبر التفاعلي الحي" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- العمود الأيمن (٧ أعمدة): لوحة عرض التجربة الحية ومقارنة الخلايا -->
+            <div class="lg:col-span-7 flex flex-col gap-4">
+
+                <!-- شريط معلومات الحالة والنتيجة المتوقعة للتجربة -->
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <span id="exp-status-dot" class="w-3.5 h-3.5 rounded-full bg-emerald-500 animate-ping shrink-0"></span>
+                        <div>
+                            <span id="exp-category-badge" class="text-[11px] font-extrabold bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-md">تجربة أساسية</span>
+                            <h2 id="exp-active-title" class="font-black text-slate-900 text-sm sm:text-base mt-0.5">إضاءة من جانب واحد على بادرة سليمة</h2>
+                        </div>
+                    </div>
+                    <span id="exp-outcome-pill" class="text-xs font-extrabold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-300 self-start sm:self-center whitespace-nowrap">
+                        انحناء واضح نحو الضوء
+                    </span>
+                </div>
+
+                <!-- منطقة الرسم التفاعلي (HTML5 Canvas) -->
+                <div class="relative bg-gradient-to-b from-sky-50 via-white to-amber-50/50 rounded-3xl shadow-lg border-4 border-emerald-700/70 overflow-hidden select-none">
+                    <!-- شريط علوي داخل Canvas يوضح اتجاه الضوء وحالة الرسول الكيميائي -->
+                    <div class="absolute top-3 right-3 left-3 z-10 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+                        <div class="bg-slate-900/85 backdrop-blur-sm text-white px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 shadow">
+                            <span class="text-amber-300">☀</span>
+                            <span id="light-dir-label">اتجاه الضوء: من اليمين (جانب واحد)</span>
+                        </div>
+                        <div class="bg-white/90 backdrop-blur-sm border border-slate-200 text-slate-800 px-3 py-1.5 rounded-xl text-xs font-extrabold shadow">
+                            <span>نسبة الانحناء: </span>
+                            <span id="bend-angle-readout" class="text-emerald-700">0°</span>
+                        </div>
+                    </div>
+
+                    <div class="w-full h-[380px] sm:h-[440px]">
+                        <canvas id="phototropism-canvas" class="w-full h-full block"></canvas>
+                    </div>
+
+                    <!-- وسيلة إيضاح أسفل Canvas -->
+                    <div class="bg-slate-900 text-slate-100 px-4 py-2.5 flex flex-wrap items-center justify-around gap-3 text-xs">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-full bg-amber-400 inline-block shadow-[0_0_6px_#fbbf24]"></span>
+                            <span>رسول كيميائي (أوكسين محفّز للنمو)</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-4 h-1.5 rounded-sm bg-slate-300 border border-slate-500 inline-block"></span>
+                            <span>ميكا (رقائق معدنية غير منفذة)</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-4 h-2.5 rounded-sm bg-teal-300/80 border border-teal-700 inline-block"></span>
+                            <span>جيلاتين / آجار (ماء وبروتين - منفذ)</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-sm bg-slate-800 border border-slate-500 inline-block"></span>
+                            <span>غطاء معتم للقمة النامية</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- شريط التحكم الزمني واتجاه الضوء -->
+                <div class="bg-white p-4 sm:p-5 rounded-3xl shadow-sm border border-slate-200 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs sm:text-sm font-extrabold text-slate-800">⏱ تقدم زمن النمو والاستجابة:</span>
+                            <span id="growth-progress-badge" class="bg-emerald-100 text-emerald-900 text-xs font-extrabold px-2.5 py-0.5 rounded-lg">0%</span>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-bold text-slate-600">مصدر الضوء:</span>
+                            <button id="btn-light-right" type="button" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-400 text-slate-950 shadow-sm transition active:scale-95">
+                                من اليمين ☀️
+                            </button>
+                            <button id="btn-light-left" type="button" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 hover:bg-amber-100 text-slate-800 border border-slate-300 transition active:scale-95">
+                                ☀️ من اليسار
+                            </button>
+                        </div>
+                    </div>
+
+                    <input id="growth-slider" type="range" min="0" max="100" value="0" class="w-full cursor-pointer">
+
+                    <!-- وصف علمي مختصر للتجربة الحالية -->
+                    <div id="exp-explanation-box" class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-3.5 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                        <!-- يتم تحديثه ديناميكياً عبر JavaScript -->
+                    </div>
+                </div>
+
+                <!-- بطاقة مقارنة الاستطالة الخلوية والانقسام (الجانب المظلم مقابل الجانب المعرض للضوء) -->
+                <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h3 class="font-black text-slate-900 text-sm sm:text-base flex items-center gap-2">
+                            <span class="w-2.5 h-5 bg-emerald-600 rounded-full"></span>
+                            مقارنة خلايا الساق: الجانب المظلم مقابل الجانب المعرض للضوء
+                        </h3>
+                        <span class="text-xs font-bold text-teal-800 bg-teal-50 px-2.5 py-1 rounded-lg border border-teal-200">استطالة الخلايا</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- الجانب المظلم -->
+                        <div class="p-3.5 rounded-2xl bg-slate-900 text-white border border-slate-700">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xs font-extrabold text-amber-300">الجانب المظلم (البعيد عن الضوء)</span>
+                                <span id="dark-side-length" class="text-xs font-black bg-amber-400/20 text-amber-200 px-2 py-0.5 rounded">طول الخلايا: 1.0x</span>
+                            </div>
+                            <p id="dark-side-note" class="text-xs text-slate-300 leading-relaxed">
+                                يتجمع الرسول الكيميائي (الأوكسين) بكثافة أعلى في هذا الجانب، مما يحفز استطالة الخلايا ليصبح أطول من الجانب المقابل للضوء فينحني الساق نحو الضوء.
+                            </p>
+                        </div>
+
+                        <!-- الجانب المعرض للضوء -->
+                        <div class="p-3.5 rounded-2xl bg-amber-50 text-slate-900 border border-amber-200">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xs font-extrabold text-amber-900">الجانب المعرض للضوء</span>
+                                <span id="light-side-length" class="text-xs font-black bg-amber-200/80 text-amber-950 px-2 py-0.5 rounded">طول الخلايا: 1.0x</span>
+                            </div>
+                            <p id="light-side-note" class="text-xs text-slate-700 leading-relaxed">
+                                ينخفض تركيز الرسول الكيميائي في هذا الجانب مقارنة بالجانب المظلم، فتكون استطالته أقل دون أن يعني ذلك انخفاض حجم الخلية عن حجمها الطبيعي أو تلفها.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- العمود الأيسر (٥ أعمدة): قائمة اختيار التجارب والبطاقات المرجعية للجيلاتين والميكا وداروين -->
+            <div class="lg:col-span-5 flex flex-col gap-5">
+
+                <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-200">
+                    <div class="flex items-center justify-between mb-3.5">
+                        <h2 class="text-lg sm:text-xl font-black text-slate-900 flex items-center gap-2">
+                            <span class="w-2.5 h-6 bg-amber-500 rounded-full"></span>
+                            اختر تجربة أو حالة اختبار
+                        </h2>
+                        <span class="text-xs font-bold text-slate-500">٥ حالات</span>
+                    </div>
+
+                    <div class="space-y-2.5" id="experiments-list">
+                        <!-- الحالة ١ -->
+                        <button type="button" data-exp="intact" class="exp-btn active w-full text-right p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-emerald-500 block">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-extrabold text-sm">١. إضاءة من جانب واحد على بادرة سليمة</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/20">داروين ١٨٨٧م</span>
+                            </div>
+                            <p class="text-xs opacity-90 mt-1 leading-relaxed">
+                                ينحني برعم العشب النامي بوضوح نحو مصدر الضوء بسبب انتقال الرسول الكيميائي وتفاوت الاستطالة بين الجانبين.
+                            </p>
+                        </button>
+
+                        <!-- الحالة ٢ -->
+                        <button type="button" data-exp="capped" class="exp-btn w-full text-right p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-emerald-500 text-slate-800 block">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-extrabold text-sm">٢. تغطية أو إزالة القمة النامية</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">مستقبل الضوء</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                عند حجب الضوء عن القمة النامية أو إزالتها، لا ينحني الساق نحو الضوء لأن مستقبل التحفيز للضوء يوجد في القمة النامية.
+                            </p>
+                        </button>
+
+                        <!-- الحالة ٣ -->
+                        <button type="button" data-exp="mica" class="exp-btn w-full text-right p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-emerald-500 text-slate-800 block">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-extrabold text-sm">٣. إدخال حاجز ميكا غير منفذ (جانبي أو كامل)</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">رقائق ميكا</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                الميكا معدن مكوّن من رقائق رفيعة غير منفذة؛ يمنع انتقال الرسول الكيميائي من القمة إلى منطقة الاستجابة فيحجب الانحناء.
+                            </p>
+                        </button>
+
+                        <!-- الحالة ٤ -->
+                        <button type="button" data-exp="gelatin" class="exp-btn w-full text-right p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-emerald-500 text-slate-800 block">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-extrabold text-sm">٤. إدخال جيلاتين أو آجار منفذ للرسالة الكيميائية</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">ماء وبروتين</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                الجيلاتين والآجار مادتان صلبتان تحتويان على الماء والبروتين وتسمحان بمرور الرسول الكيميائي عبرهما فينحني الساق نحو الضوء.
+                            </p>
+                        </button>
+
+                        <!-- الحالة ٥ -->
+                        <button type="button" data-exp="elongation" class="exp-btn w-full text-right p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-emerald-500 text-slate-800 block">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-extrabold text-sm">٥. مقارنة الاستطالة الخلوية (الجانب المظلم والمضيء)</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">تحليل الخلايا</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                يوضح الفارق المباشر في استطالة خلايا الجانب المظلم مقارنة بالجانب المعرض للضوء أثناء تشكل الانحناء.
+                            </p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- بطاقة خلفية تاريخية ومواد التجربة من النص -->
+                <div class="bg-gradient-to-br from-emerald-950 to-teal-900 text-white p-5 rounded-3xl shadow-md border border-emerald-700/60 space-y-3">
+                    <h3 class="font-black text-base sm:text-lg text-amber-300 flex items-center gap-2">
+                        <span>📜</span>
+                        <span>تجارب داروين (١٢٩٧هـ / ١٨٨٧م) ومواد الاختبار</span>
+                    </h3>
+                    <p class="text-xs sm:text-sm text-emerald-50 leading-relaxed">
+                        استعمل <strong>تشارلز داروين</strong> في العام <strong>١٢٩٧هـ / ١٨٨٧م</strong> براعم العشب النامية واختبر تأثير الضوء عليها من جانب واحد فقط. وفي تجارب متابعة العلماء:
+                    </p>
+                    <ul class="space-y-2 text-xs text-emerald-100 leading-relaxed">
+                        <li class="bg-white/10 p-2.5 rounded-xl border border-white/10">
+                            <strong>الميكا:</strong> معدن مكوّن من رقائق رفيعة غير منفذة يعترض مسار الرسول الكيميائي.
+                        </li>
+                        <li class="bg-white/10 p-2.5 rounded-xl border border-white/10">
+                            <strong>الجيلاتين والآجار:</strong> مواد صلبة تحتوي على الماء والبروتين، وتسمح بمرور الرسالة الكيميائية من القمة إلى الأسفل.
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- القسم ٢: لوحة تحليل الاستنتاجات العلمية من النص -->
+        <section aria-label="لوحة تحليل الاستنتاجات العلمية" class="bg-white rounded-3xl shadow-md border border-slate-200 p-5 sm:p-7 space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                <div>
+                    <span class="bg-indigo-100 text-indigo-900 text-xs font-extrabold px-3 py-1 rounded-full">تحليل نقدي للأدلة التجريبية</span>
+                    <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-1.5">
+                        تحليل الاستنتاجات الواردة في النص: ما الذي تدعمه الأدلة وما الذي يتطلب حذراً؟
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        مراجعة علمية دقيقة لكل استنتاج ورد في نص السؤال ومقارنته بأدلة تجارب داروين والعلماء حول الانتحاء الضوئي في براعم العشب.
+                    </p>
+                </div>
+
+                <!-- أزرار تصفية الاستنتاجات -->
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button type="button" data-filter="all" class="filter-conc-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition">الكل (٨)</button>
+                    <button type="button" data-filter="supported" class="filter-conc-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-100 hover:bg-emerald-200 text-emerald-900 transition">تدعمه الأدلة</button>
+                    <button type="button" data-filter="caution" class="filter-conc-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-950 transition">يتطلب حذراً / لا تدعمه الأدلة</button>
+                </div>
+            </div>
+
+            <!-- شبكة بطاقات الاستنتاجات الثمانية -->
+            <div id="conclusions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- يتم تعبئتها ديناميكياً عبر JavaScript -->
+            </div>
+        </section>
+
+        <!-- القسم ٣: أسئلة التقويم التفاعلية -->
+        <section id="quiz-section" aria-label="أسئلة التقويم التفاعلية" class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-l from-slate-900 via-emerald-950 to-teal-950 text-white px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-amber-400 text-slate-950 text-xs font-black px-2.5 py-0.5 rounded-full">تقويم الفهم والتفكير الناقد</span>
+                        <span class="text-emerald-200 text-xs font-bold">إعداد المعلم: محمد عمران</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-black mt-1">أسئلة التقويم التفاعلي</h2>
+                    <p class="text-slate-300 text-xs sm:text-sm mt-0.5">أسئلة متنوعة (اختيار من متعدد وتحليل استنتاجات وتفكير ناقد) مع تصحيح فوري وشرح علمي مفصل.</p>
+                </div>
+
+                <div class="flex items-center gap-3 self-start sm:self-center">
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-2 rounded-2xl text-center">
+                        <span class="block text-[11px] text-emerald-200 font-bold">النتيجة الحالية</span>
+                        <span id="quiz-score-text" class="text-lg font-black text-amber-300">0 / 7</span>
+                    </div>
+                    <button id="btn-reset-quiz" type="button" class="bg-white/15 hover:bg-white/25 text-white font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm transition active:scale-95 flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        <span>إعادة الاختبار</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- حاوية الأسئلة -->
+            <div id="quiz-questions-container" class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-5 bg-slate-50/70"></div>
+
+            <!-- ملخص النتيجة النهائية -->
+            <div id="quiz-summary-card" class="hidden mx-6 mb-6 p-5 rounded-2xl bg-gradient-to-l from-emerald-50 to-teal-50 border-2 border-emerald-300 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div id="summary-icon-badge" class="w-12 h-12 rounded-2xl bg-emerald-600 text-white font-black text-2xl flex items-center justify-center shadow">✓</div>
+                    <div>
+                        <h3 id="summary-heading" class="font-black text-slate-900 text-base sm:text-lg"></h3>
+                        <p id="summary-description" class="text-xs sm:text-sm text-slate-700 mt-0.5"></p>
+                    </div>
+                </div>
+                <button id="btn-retake-quiz-bottom" type="button" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 px-5 rounded-xl text-sm shadow transition active:scale-95 whitespace-nowrap">
+                    إعادة المحاولة
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
+            <span>محاكاة تفاعلية تعليمية: الهرمونات النباتية والانتحاء الضوئي (تجارب داروين والعلماء)</span>
+            <span class="font-extrabold text-emerald-900 bg-emerald-50 px-3.5 py-1 rounded-full border border-emerald-200">إعداد المعلم: محمد عمران</span>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // =========================================================================
+            // ١. تعريف بيانات التجارب الخمس وحالة المحاكاة الحية
+            // =========================================================================
+            const experimentsConfig = {
+                intact: {
+                    category: 'تجربة أساسية (١٢٩٧هـ / ١٨٨٧م)',
+                    title: 'إضاءة من جانب واحد على بادرة سليمة',
+                    outcomePill: 'انحناء واضح نحو الضوء',
+                    outcomeClass: 'bg-emerald-50 text-emerald-800 border-emerald-300',
+                    maxBendDeg: 38,
+                    hasTip: true,
+                    tipCapped: false,
+                    barrierType: 'none', // 'none' | 'mica_side' | 'mica_full' | 'gelatin'
+                    explanation: 'عند تعريض بادرة العشب السليمة للضوء من جانب واحد، تستشعر القمة النامية الضوء وتُوجّه رسولة كيميائية (الأوكسين) نحو الجانب المظلم أكثر من الجانب المضيء، فتزداد استطالة خلايا الجانب المظلم وينحني الساق نحو مصدر الضوء.'
+                },
+                capped: {
+                    category: 'اختبار موقع المستقبل الضوئي',
+                    title: 'تغطية أو إزالة القمة النامية',
+                    outcomePill: 'لا يوجد انحناء نحو الضوء',
+                    outcomeClass: 'bg-amber-50 text-amber-900 border-amber-300',
+                    maxBendDeg: 0,
+                    hasTip: true,
+                    tipCapped: true,
+                    barrierType: 'none',
+                    explanation: 'عند تغطية القمة النامية بغطاء معتم (أو إزالتها)، لا يتم التقاط الإشارة الضوئية الموجهة من القمة النامية، فلا يتكون تدرج للرسول الكيميائي يسبب الانحناء نحو الضوء، مما يدل على أن مستقبلات التحفيز للضوء توجد في القمة النامية.'
+                },
+                mica: {
+                    category: 'اختبار الحاجز غير المنفذ',
+                    title: 'إدخال حاجز ميكا غير منفذ (جانبي أو كامل)',
+                    outcomePill: 'حجب انتقال الرسول والانحناء',
+                    outcomeClass: 'bg-rose-50 text-rose-800 border-rose-300',
+                    maxBendDeg: 3,
+                    hasTip: true,
+                    tipCapped: false,
+                    barrierType: 'mica_full',
+                    explanation: 'الميكا معدن مكوّن من رقائق رفيعة غير منفذة. وضع حاجز الميكا بين القمة النامية ومنطقة النمو في الساق يمنع انتقال الرسول الكيميائي نحو الأسفل، فلا يحدث الانحناء الضوئي المعتاد رغم وجود الضوء والقمة النامية.'
+                },
+                gelatin: {
+                    category: 'اختبار الوسط المنفذ للرسالة الكيميائية',
+                    title: 'إدخال جيلاتين أو آجار منفذ للرسالة الكيميائية',
+                    outcomePill: 'مرور الرسول وحدوث الانحناء',
+                    outcomeClass: 'bg-teal-50 text-teal-900 border-teal-300',
+                    maxBendDeg: 32,
+                    hasTip: true,
+                    tipCapped: false,
+                    barrierType: 'gelatin',
+                    explanation: 'الجيلاتين والآجار مادتان صلبتان تحتويان على الماء والبروتين. عند وضعهما بين القمة النامية والساق، تسمحان بمرور الرسول الكيميائي (مادة كيميائية) عبرهما إلى الأسفل، فتستجيب الخلايا وينحني الساق باتجاه الضوء.'
+                },
+                elongation: {
+                    category: 'تحليل الاستطالة الخلوية',
+                    title: 'مقارنة الاستطالة الخلوية (الجانب المظلم والمضيء)',
+                    outcomePill: 'استطالة أعلى في الجانب المظلم',
+                    outcomeClass: 'bg-indigo-50 text-indigo-900 border-indigo-300',
+                    maxBendDeg: 36,
+                    hasTip: true,
+                    tipCapped: false,
+                    barrierType: 'none',
+                    explanation: 'سبب انحناء الساق نحو الضوء هو أن خلايا الجانب المظلم تستطيل بدرجة أكبر من خلايا الجانب المقابل للضوء بفعل الرسول الكيميائي، فيصبح الجانب المظلم أطول وينثني الساق باتجاه الضوء.'
+                }
+            };
+
+            let currentExpKey = 'intact';
+            let lightFromRight = true; // true = ضوء من اليمين، false = ضوء من اليسار
+            let growthProgress = 65; // 0 إلى 100
+            let isPlaying = true;
+            let animTime = 0;
+
+            // جسيمات الرسول الكيميائي المتحركة في المحاكاة
+            const messengers = Array.from({ length: 22 }, (_, idx) => ({
+                phase: idx / 22,
+                sideBias: idx % 3 === 0 ? -0.45 : 0.65, // انحياز نحو الجانب المظلم
+                jitter: (Math.random() - 0.5) * 14
+            }));
+
+            // =========================================================================
+            // ٢. إعداد Canvas والرسوم التفاعلية عالية الدقة
+            // =========================================================================
+            const canvas = document.getElementById('phototropism-canvas');
+            const ctx = canvas.getContext('2d');
+            let viewW = 0;
+            let viewH = 0;
+
+            function resizeCanvas() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                viewW = rect.width;
+                viewH = rect.height;
+                canvas.width = viewW * dpr;
+                canvas.height = viewH * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            // تحديث واجهة التحكم والنصوص المرتبطة بالتجربة الحالية
+            function syncExperimentUI() {
+                const cfg = experimentsConfig[currentExpKey];
+                document.getElementById('exp-category-badge').textContent = cfg.category;
+                document.getElementById('exp-active-title').textContent = cfg.title;
+
+                const pill = document.getElementById('exp-outcome-pill');
+                pill.textContent = cfg.outcomePill;
+                pill.className = `text-xs font-extrabold px-3 py-1.5 rounded-full border self-start sm:self-center whitespace-nowrap ${cfg.outcomeClass}`;
+
+                document.getElementById('exp-explanation-box').innerHTML =
+                    `<strong class="text-emerald-900">🔬 الشرح العلمي:</strong> ${cfg.explanation}`;
+
+                document.getElementById('light-dir-label').textContent = lightFromRight
+                    ? 'اتجاه الضوء: من اليمين (جانب واحد)'
+                    : 'اتجاه الضوء: من اليسار (جانب واحد)';
+
+                // تحديث أزرار اختيار التجربة
+                document.querySelectorAll('.exp-btn').forEach(btn => {
+                    const key = btn.getAttribute('data-exp');
+                    if (key === currentExpKey) {
+                        btn.classList.add('active');
+                        btn.classList.remove('text-slate-800');
+                    } else {
+                        btn.classList.remove('active');
+                        btn.classList.add('text-slate-800');
+                    }
+                });
+
+                // تحديث قراءات مقارنة الجانب المظلم والجانب المعرض للضوء
+                const factor = growthProgress / 100;
+                const darkStretch = (1 + (cfg.maxBendDeg / 38) * 0.48 * factor).toFixed(2);
+                const lightStretch = (1 + (cfg.maxBendDeg / 38) * 0.14 * factor).toFixed(2);
+
+                document.getElementById('dark-side-length').textContent = `استطالة الخلايا: ${darkStretch}x`;
+                document.getElementById('light-side-length').textContent = `استطالة الخلايا: ${lightStretch}x`;
+
+                const darkSideName = lightFromRight ? 'اليسار (المظلم)' : 'اليمين (المظلم)';
+                const lightSideName = lightFromRight ? 'اليمين (المضيء)' : 'اليسار (المضيء)';
+
+                if (cfg.maxBendDeg > 5 && factor > 0.1) {
+                    document.getElementById('dark-side-note').textContent =
+                        `الجانب ${darkSideName} يستقبل تركيزاً أعلى من الرسول الكيميائي فتستطيل خلاياه أكثر، مما يجعله أطول من الجانب المقابل للضوء فينحني الساق باتجاه الضوء.`;
+                    document.getElementById('light-side-note').textContent =
+                        `الجانب ${lightSideName} يتلقى قدراً أقل من الرسول الكيميائي مقارنة بالجانب المظلم، فتكون استطالته أقل (ولا يعني ذلك انخفاض حجم الخلية عن حجمها الطبيعي).`;
+                } else {
+                    document.getElementById('dark-side-note').textContent =
+                        `في هذه الحالة (${cfg.title})، لا يتكون فرق كبير في استطالة الجانب ${darkSideName} لأن وصول الرسول الكيميائي أو الإشارة الضوئية محجوب أو متوازن.`;
+                    document.getElementById('light-side-note').textContent =
+                        `الجانب ${lightSideName} يظهر نمواً متوازناً أو محدوداً دون انحناء واضح نحو مصدر الضوء في هذه التجربة.`;
+                }
+            }
+
+            // رسم أشعة الضوء ومصدر الضوء
+            function drawLightSource() {
+                const sunX = lightFromRight ? viewW - 62 : 62;
+                const sunY = 72;
+                const dirSign = lightFromRight ? -1 : 1;
+
+                // أشعة ضوئية متوازية من جانب واحد نحو الساق
+                ctx.save();
+                for (let i = 0; i < 5; i++) {
+                    const startY = 85 + i * 38;
+                    const startX = lightFromRight ? viewW - 95 : 95;
+                    const endX = viewW / 2 + dirSign * 42;
+                    const endY = startY + 26;
+
+                    const grad = ctx.createLinearGradient(startX, startY, endX, endY);
+                    grad.addColorStop(0, 'rgba(250, 204, 21, 0.55)');
+                    grad.addColorStop(1, 'rgba(250, 204, 21, 0.04)');
+
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 3;
+                    ctx.setLineDash([10, 8]);
+                    ctx.lineDashOffset = -animTime * 1.4;
+                    ctx.beginPath();
+                    ctx.moveTo(startX, startY);
+                    ctx.lineTo(endX, endY);
+                    ctx.stroke();
+
+                    // رأس سهم يدل على اتجاه الضوء
+                    ctx.setLineDash([]);
+                    ctx.fillStyle = 'rgba(234, 179, 8, 0.75)';
+                    ctx.beginPath();
+                    ctx.arc(endX, endY, 3.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // قرص الشمس / مصدر الضوء
+                const glow = ctx.createRadialGradient(sunX, sunY, 6, sunX, sunY, 44);
+                glow.addColorStop(0, 'rgba(253, 224, 71, 0.95)');
+                glow.addColorStop(0.5, 'rgba(250, 204, 21, 0.35)');
+                glow.addColorStop(1, 'rgba(250, 204, 21, 0)');
+                ctx.fillStyle = glow;
+                ctx.beginPath();
+                ctx.arc(sunX, sunY, 44, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#facc15';
+                ctx.strokeStyle = '#ca8a04';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(sunX, sunY, 18, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#713f12';
+                ctx.font = '800 11px Cairo, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('ضوء', sunX, sunY + 4);
+                ctx.restore();
+            }
+
+            // رسم التربة والوعاء النباتي في أسفل الرسم
+            function drawSoilAndPot() {
+                const baseY = viewH - 68;
+                const centerX = viewW / 2;
+
+                ctx.save();
+                // طبقة التربة
+                const soilGrad = ctx.createLinearGradient(0, baseY, 0, viewH);
+                soilGrad.addColorStop(0, '#78350f');
+                soilGrad.addColorStop(1, '#451a03');
+                ctx.fillStyle = soilGrad;
+                ctx.fillRect(0, baseY, viewW, viewH - baseY);
+
+                // خط سطح التربة
+                ctx.strokeStyle = '#92400e';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(0, baseY);
+                ctx.lineTo(viewW, baseY);
+                ctx.stroke();
+
+                // جذور صغيرة في التربة
+                ctx.strokeStyle = '#fde68a';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(centerX, baseY + 2);
+                ctx.quadraticCurveTo(centerX - 18, baseY + 22, centerX - 34, baseY + 36);
+                ctx.moveTo(centerX, baseY + 2);
+                ctx.quadraticCurveTo(centerX + 16, baseY + 20, centerX + 30, baseY + 35);
+                ctx.stroke();
+
+                ctx.fillStyle = '#fef3c7';
+                ctx.font = '700 12px Cairo, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('تربة النمو / قاعدة البادرة', centerX, viewH - 12);
+                ctx.restore();
+
+                return baseY;
+            }
+
+            // رسم بادرة العشب المنحنية، الحاجز (ميكا أو جيلاتين/آجار)، والقمة النامية
+            function drawColeoptileAndBarrier(baseY) {
+                const cfg = experimentsConfig[currentExpKey];
+                const factor = growthProgress / 100;
+                const centerX = viewW / 2;
+                const stemHeight = 195;
+                const barrierY = baseY - 92;
+
+                // اتجاه الانحناء: إذا كان الضوء من اليمين ينحني الساق نحو اليمين (+1)، وإذا كان من اليسار ينحني نحو اليسار (-1)
+                const bendSign = lightFromRight ? 1 : -1;
+                const totalBendRad = ((cfg.maxBendDeg * factor) * Math.PI / 180) * bendSign;
+
+                ctx.save();
+
+                // رسم الساق كسلسلة مقاطع متصلة لتشكيل انحناء طبيعي نحو الضوء
+                const segments = 18;
+                const segLen = stemHeight / segments;
+                let curX = centerX;
+                let curY = baseY;
+                let curAngle = -Math.PI / 2; // يبدأ للأعلى
+
+                // مصفوفة نقاط مركز الساق لحساب موقع القمة النامية وحركة الرسول الكيميائي
+                const spinePoints = [{ x: curX, y: curY, angle: curAngle }];
+
+                for (let i = 0; i < segments; i++) {
+                    const t = (i + 1) / segments;
+                    // يزداد الانحناء تدريجياً نحو القمة النامية
+                    const segCurve = (totalBendRad / segments) * (0.4 + 1.2 * t);
+                    curAngle += segCurve;
+                    curX += Math.cos(curAngle) * segLen;
+                    curY += Math.sin(curAngle) * segLen;
+                    spinePoints.push({ x: curX, y: curY, angle: curAngle });
+                }
+
+                // رسم جسم الساق (الجانب المظلم أغمق قليلاً لإبراز التباين في الاستطالة)
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.beginPath();
+                ctx.moveTo(spinePoints[0].x, spinePoints[0].y);
+                for (let i = 1; i < spinePoints.length; i++) {
+                    ctx.lineTo(spinePoints[i].x, spinePoints[i].y);
+                }
+                ctx.strokeStyle = '#16a34a';
+                ctx.lineWidth = 26;
+                ctx.stroke();
+
+                // طبقة داخلية أفتح للساق
+                ctx.beginPath();
+                ctx.moveTo(spinePoints[0].x, spinePoints[0].y);
+                for (let i = 1; i < spinePoints.length; i++) {
+                    ctx.lineTo(spinePoints[i].x, spinePoints[i].y);
+                }
+                ctx.strokeStyle = '#4ade80';
+                ctx.lineWidth = 18;
+                ctx.stroke();
+
+                // رسم خطوط خلايا مستطيلة على جانبي الساق لتوضيح الاستطالة الخلوية
+                for (let i = 2; i < spinePoints.length - 1; i += 2) {
+                    const p = spinePoints[i];
+                    const perpX = -Math.sin(p.angle);
+                    const perpY = Math.cos(p.angle);
+                    ctx.fillStyle = '#15803d';
+                    ctx.beginPath();
+                    ctx.arc(p.x + perpX * 10, p.y + perpY * 10, 2.2, 0, Math.PI * 2);
+                    ctx.arc(p.x - perpX * 10, p.y - perpY * 10, 2.2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // رسم حاجز الميكا أو الجيلاتين/الآجار عند منتصف الساق إذا تم اختياره
+                const midIdx = Math.floor(segments * 0.52);
+                const midPt = spinePoints[midIdx];
+
+                if (cfg.barrierType === 'mica_full') {
+                    // حاجز ميكا غير منفذ يقطع مسار الرسول الكيميائي
+                    ctx.save();
+                    ctx.translate(midPt.x, midPt.y);
+                    ctx.rotate(midPt.angle + Math.PI / 2);
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.strokeStyle = '#1e293b';
+                    ctx.lineWidth = 2;
+                    ctx.fillRect(-34, -4, 68, 8);
+                    ctx.strokeRect(-34, -4, 68, 8);
+                    ctx.restore();
+
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = '800 11px Cairo, sans-serif';
+                    ctx.textAlign = lightFromRight ? 'right' : 'left';
+                    ctx.fillText('حاجز ميكا غير منفذ (يمنع الرسول)', midPt.x + (lightFromRight ? -42 : 42), midPt.y + 4);
+                } else if (cfg.barrierType === 'gelatin') {
+                    // طبقة جيلاتين أو آجار منفذة تحتوي على الماء والبروتين
+                    ctx.save();
+                    ctx.translate(midPt.x, midPt.y);
+                    ctx.rotate(midPt.angle + Math.PI / 2);
+                    ctx.fillStyle = 'rgba(45, 212, 191, 0.85)';
+                    ctx.strokeStyle = '#0f766e';
+                    ctx.lineWidth = 2;
+                    ctx.fillRect(-30, -6, 60, 12);
+                    ctx.strokeRect(-30, -6, 60, 12);
+                    ctx.restore();
+
+                    ctx.fillStyle = '#0f766e';
+                    ctx.font = '800 11px Cairo, sans-serif';
+                    ctx.textAlign = lightFromRight ? 'right' : 'left';
+                    ctx.fillText('جيلاتين / آجار (منفذ للرسول)', midPt.x + (lightFromRight ? -38 : 38), midPt.y + 4);
+                }
+
+                // رسم القمة النامية (Coleoptile Tip) في أعلى الساق
+                const tipPt = spinePoints[spinePoints.length - 1];
+                ctx.save();
+                ctx.translate(tipPt.x, tipPt.y);
+                ctx.rotate(tipPt.angle + Math.PI / 2);
+
+                // قمة البرعم النامي
+                ctx.fillStyle = '#22c55e';
+                ctx.strokeStyle = '#14532d';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.ellipse(0, -6, 15, 11, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // إذا كانت التجربة هي "تغطية أو إزالة القمة النامية" فنرسم غطاءً معتماً يحجب الضوء عن القمة
+                if (cfg.tipCapped) {
+                    ctx.fillStyle = '#1e293b';
+                    ctx.strokeStyle = '#0f172a';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.roundRect(-18, -20, 36, 20, 6);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.font = '700 9px Cairo, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('غطاء معتم', 0, -7);
+                }
+
+                ctx.restore();
+
+                // تسمية القمة النامية
+                ctx.fillStyle = '#14532d';
+                ctx.font = '800 12px Cairo, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('القمة النامية (مستقبل الضوء)', tipPt.x, tipPt.y - 28);
+
+                // رسم جسيمات "الرسول الكيميائي" المتحركة من القمة النامية نحو الأسفل
+                if (!cfg.tipCapped && factor > 0.05) {
+                    messengers.forEach(m => {
+                        const progress = (m.phase + animTime * 0.008) % 1;
+                        const idxFloat = (1 - progress) * (spinePoints.length - 1);
+                        const idxLow = Math.max(0, Math.min(spinePoints.length - 2, Math.floor(idxFloat)));
+                        const frac = idxFloat - idxLow;
+
+                        const p1 = spinePoints[idxLow];
+                        const p2 = spinePoints[idxLow + 1];
+                        let mx = p1.x + (p2.x - p1.x) * frac;
+                        let my = p1.y + (p2.y - p1.y) * frac;
+
+                        // توجيه الجسيمات نحو الجانب المظلم عند غياب حاجز الميكا
+                        const darkOffset = (cfg.barrierType === 'mica_full')
+                            ? 0
+                            : bendSign * (5 + 5 * factor);
+
+                        mx += darkOffset;
+
+                        // إذا كان هناك حاجز ميكا غير منفذ وتجاوز الجسيم مستوى الحاجز، نوقفه عند الحاجز
+                        if (cfg.barrierType === 'mica_full' && my > midPt.y - 4) {
+                            my = midPt.y - 6;
+                        }
+
+                        ctx.fillStyle = '#facc15';
+                        ctx.strokeStyle = '#b45309';
+                        ctx.lineWidth = 1.3;
+                        ctx.beginPath();
+                        ctx.arc(mx, my, 4.2, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+                    });
+                }
+
+                ctx.restore();
+
+                // تحديث قراءة زاوية الانحناء ونسبة النمو في الواجهة
+                const currentBendDeg = Math.round(cfg.maxBendDeg * factor);
+                document.getElementById('bend-angle-readout').textContent = `${currentBendDeg}°`;
+                document.getElementById('growth-progress-badge').textContent = `${growthProgress}%`;
+            }
+
+            // حلقة الرسم الرئيسية
+            function renderScene() {
+                ctx.clearRect(0, 0, viewW, viewH);
+                drawLightSource();
+                const soilY = drawSoilAndPot();
+                drawColeoptileAndBarrier(soilY);
+
+                if (isPlaying) {
+                    animTime++;
+                    if (growthProgress < 100 && animTime % 3 === 0) {
+                        growthProgress++;
+                        document.getElementById('growth-slider').value = growthProgress;
+                        syncExperimentUI();
+                    }
+                }
+
+                requestAnimationFrame(renderScene);
+            }
+
+            // أحداث التحكم في التجارب والضوء وشريط التقدم
+            document.querySelectorAll('.exp-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentExpKey = btn.getAttribute('data-exp');
+                    growthProgress = 75;
+                    document.getElementById('growth-slider').value = growthProgress;
+                    syncExperimentUI();
+                });
+            });
+
+            const btnLightRight = document.getElementById('btn-light-right');
+            const btnLightLeft = document.getElementById('btn-light-left');
+
+            function updateLightButtons() {
+                if (lightFromRight) {
+                    btnLightRight.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-400 text-slate-950 shadow-sm transition active:scale-95';
+                    btnLightLeft.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 hover:bg-amber-100 text-slate-800 border border-slate-300 transition active:scale-95';
+                } else {
+                    btnLightLeft.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-400 text-slate-950 shadow-sm transition active:scale-95';
+                    btnLightRight.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 hover:bg-amber-100 text-slate-800 border border-slate-300 transition active:scale-95';
+                }
+                syncExperimentUI();
+            }
+
+            btnLightRight.addEventListener('click', () => {
+                lightFromRight = true;
+                updateLightButtons();
+            });
+
+            btnLightLeft.addEventListener('click', () => {
+                lightFromRight = false;
+                updateLightButtons();
+            });
+
+            document.getElementById('growth-slider').addEventListener('input', (e) => {
+                growthProgress = parseInt(e.target.value, 10);
+                syncExperimentUI();
+            });
+
+            const btnPlayPause = document.getElementById('btn-play-pause');
+            const playIcon = document.getElementById('play-icon');
+            const pauseIcon = document.getElementById('pause-icon');
+            const playPauseText = document.getElementById('btn-play-pause-text');
+
+            btnPlayPause.addEventListener('click', () => {
+                isPlaying = !isPlaying;
+                if (isPlaying) {
+                    playIcon.classList.add('hidden');
+                    pauseIcon.classList.remove('hidden');
+                    playPauseText.textContent = 'إيقاف مؤقت';
+                } else {
+                    pauseIcon.classList.add('hidden');
+                    playIcon.classList.remove('hidden');
+                    playPauseText.textContent = 'تشغيل المحاكاة';
+                }
+            });
+
+            document.getElementById('btn-reset-all').addEventListener('click', () => {
+                currentExpKey = 'intact';
+                lightFromRight = true;
+                growthProgress = 0;
+                isPlaying = true;
+                document.getElementById('growth-slider').value = 0;
+                playIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+                playPauseText.textContent = 'إيقاف مؤقت';
+                updateLightButtons();
+            });
+
+            syncExperimentUI();
+            renderScene();
+
+            // =========================================================================
+            // ٣. لوحة تحليل الاستنتاجات العلمية من النص (٨ استنتاجات)
+            // =========================================================================
+            const conclusionsList = [
+                {
+                    id: 1,
+                    status: 'supported',
+                    badge: 'تدعمه الأدلة التجريبية',
+                    statement: 'سبب انحناء الساق هو أن جهة الجانب المظلم تصبح أطول من جهة الجانب المقابل لمصدر الضوء.',
+                    analysis: 'استنتاج صحيح وتدعمه الأدلة: فعندما يستطيل الجانب المظلم أكثر من الجانب المواجه للضوء نتيجة تركيز الرسول الكيميائي (الأوكسين)، يصبح الجانب المظلم أطول فينحني الساق نحو مصدر الضوء.'
+                },
+                {
+                    id: 2,
+                    status: 'supported',
+                    badge: 'تدعمه الأدلة التجريبية',
+                    statement: 'الرسالة الصادرة من المُستقبِل هي عبارة عن مادة كيميائية.',
+                    analysis: 'استنتاج صحيح وتدعمه الأدلة: أثبتت التجارب التي استُخدم فيها الجيلاتين أو الآجار (وهما مادتان صلبتان تحتويان على الماء والبروتين وتسمحان بمرور المواد الكيميائية دون اتصال خلوي مباشر) أن الرسالة تنتقل عبر مادة كيميائية.'
+                },
+                {
+                    id: 3,
+                    status: 'supported',
+                    badge: 'تدعمه الأدلة التجريبية',
+                    statement: 'الرسالة الموجهة من القمة النامية تنتقل عبر الساق.',
+                    analysis: 'استنتاج صحيح وتدعمه الأدلة: إزالة القمة النامية أو عزلها بحاجز ميكا غير منفذ يمنع الانحناء، بينما السماح بمرور الرسالة من القمة نحو الأسفل (عبر الجيلاتين/الآجار) يُعيد استجابة الانحناء.'
+                },
+                {
+                    id: 4,
+                    status: 'supported',
+                    badge: 'تدعمه الأدلة التجريبية',
+                    statement: 'يستجيب الساق من خلال النمو باتجاه الضوء.',
+                    analysis: 'استنتاج صحيح وتدعمه الأدلة: في تجارب داروين والعلماء على براعم العشب المعرضة للضوء من جانب واحد، ينحني الساق النامي نحو مصدر الضوء (انتحاء ضوئي موجب).'
+                },
+                {
+                    id: 5,
+                    status: 'caution',
+                    badge: 'يتطلب حذراً / تفسيراً دقيقاً',
+                    statement: 'ينتقل "الرسول" باستمرار عبر الجانب المظلم من الساق، وليس عبر الجانب المُعرَّض للضوء.',
+                    analysis: 'يتطلب حذراً علمياً: الصحيح أن الرسول الكيميائي ينتقل من القمة النامية نحو منطقة الاستجابة ويكون تركيزه أو أثره المحفز للاستطالة أعلى في الجانب المظلم مقارنة بالجانب المضيء، ولا يُشترط انعدامه التام في الجانب المضيء أو اقتصاره على مسار واحد مطلق.'
+                },
+                {
+                    id: 6,
+                    status: 'caution',
+                    badge: 'لا تدعمه الأدلة المباشرة',
+                    statement: 'ينخفض حجم الخلايا المعرضة للضوء.',
+                    analysis: 'لا تدعمه الأدلة: لا تُظهر تجارب الانتحاء الضوئي الكلاسيكية انكماشاً أو انخفاضاً في حجم الخلايا المعرضة للضوء عن حجمها الطبيعي، بل إن الفارق ناتج عن زيادة استطالة الخلايا في الجانب المظلم مقارنة بالجانب المضيء.'
+                },
+                {
+                    id: 7,
+                    status: 'supported',
+                    badge: 'تدعمه الأدلة التجريبية',
+                    statement: 'مستقبلات التحفيز للضوء توجد في القمة النامية، وليس في الجزء الأسفل من الساق.',
+                    analysis: 'استنتاج صحيح وتدعمه الأدلة: تغطية القمة النامية بغطاء معتم تمنع استجابة الانحناء نحو الضوء حتى لو بقي الجزء السفلي من الساق معرضاً للضوء، مما يثبت تمركز إدراك الضوء في القمة النامية.'
+                },
+                {
+                    id: 8,
+                    status: 'caution',
+                    badge: 'لا تدعمه الأدلة كأساس للانحناء',
+                    statement: 'انقسام الخلايا بشكل متزايد على الجانب المظلم من الساق يجعله أطول من الجانب المُعرَّض للضوء.',
+                    analysis: 'لا تدعمه الأدلة: الآلية الأساسية للانحناء الضوئي في منطقة الاستطالة ببراعم العشب هي استطالة الخلايا (تمددها وزيادة طولها) وليس زيادة معدل انقسام الخلايا في الجانب المظلم.'
+                }
+            ];
+
+            const conclusionsGrid = document.getElementById('conclusions-grid');
+
+            function renderConclusions(filter = 'all') {
+                conclusionsGrid.innerHTML = '';
+                const filtered = conclusionsList.filter(item => {
+                    if (filter === 'all') return true;
+                    return item.status === filter;
+                });
+
+                filtered.forEach(item => {
+                    const isSupported = item.status === 'supported';
+                    const card = document.createElement('div');
+                    card.className = `p-4 rounded-2xl border-2 transition ${
+                        isSupported
+                            ? 'bg-emerald-50/40 border-emerald-200'
+                            : 'bg-amber-50/50 border-amber-200'
+                    }`;
+
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-black text-slate-500">استنتاج #${item.id}</span>
+                            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${
+                                isSupported
+                                    ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
+                                    : 'bg-amber-100 text-amber-950 border border-amber-300'
+                            }">${item.badge}</span>
+                        </div>
+                        <p class="font-extrabold text-slate-900 text-xs sm:text-sm leading-relaxed mb-2.5">
+                            «${item.statement}»
+                        </p>
+                        <p class="text-xs text-slate-700 leading-relaxed bg-white/80 p-3 rounded-xl border border-slate-200/80">
+                            ${item.analysis}
+                        </p>
+                    `;
+                    conclusionsGrid.appendChild(card);
+                });
+            }
+
+            document.querySelectorAll('.filter-conc-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filterVal = btn.getAttribute('data-filter');
+                    renderConclusions(filterVal);
+                });
+            });
+
+            renderConclusions('all');
+
+            // =========================================================================
+            // ٤. قسم أسئلة التقويم التفاعلية (٧ أسئلة متنوعة مع تصحيح فوري)
+            // =========================================================================
+            const assessmentQuestions = [
+                {
+                    id: 1,
+                    type: 'اختيار من متعدد',
+                    question: 'في أي عام استعمل تشارلز داروين براعم العشب النامية لاختبار تأثير الضوء من جانب واحد فقط؟',
+                    options: [
+                        'عام ١٢٩٧هـ / ١٨٨٧م',
+                        'عام ١٣٥٠هـ / ١٩٣١م',
+                        'عام ١٢٥٠هـ / ١٨٣٤م',
+                        'عام ١٤٠٠هـ / ١٩٨٠م'
+                    ],
+                    correct: 0,
+                    explanation: 'أجرى تشارلز داروين تجاربه الشهيرة على براعم العشب النامية واختبر تأثير الضوء أحادي الجانب في العام ١٢٩٧هـ / ١٨٨٧م.'
+                },
+                {
+                    id: 2,
+                    type: 'تحليل تجارب ومواد',
+                    question: 'ما الفرق الوظيفي بين «الميكا» و«الجيلاتين والآجار» في تجارب انتقال الرسالة الكيميائية في الساق؟',
+                    options: [
+                        'الميكا منفذة للرسالة الكيميائية بينما الجيلاتين والآجار حاجز معدني يمنع مرورها',
+                        'الميكا رقائق معدنية غير منفذة تمنع مرور الرسالة، بينما الجيلاتين والآجار مادتان صلبتان تحويان الماء والبروتين وتسمحان بمرورها',
+                        'كلاهما يوقف نمو القمة النامية ويمنع امتصاص الضوء',
+                        'الجيلاتين معدن صلب يمنع الانحناء بينما الميكا سائل يسرّع النمو'
+                    ],
+                    correct: 1,
+                    explanation: 'الميكا معدن مكوّن من رقائق رفيعة غير منفذة تمنع انتقال الرسول الكيميائي، أما الجيلاتين والآجار فهما مادتان صلبتان تحتويان على الماء والبروتين وتسمحان بنقل الرسالة الكيميائية.'
+                },
+                {
+                    id: 3,
+                    type: 'تحليل استنتاجات',
+                    question: 'أيٌّ من الاستنتاجات الآتية لا تدعمه الأدلة في تجارب الانتحاء الضوئي الكلاسيكية على براعم العشب؟',
+                    options: [
+                        'استطالة خلايا الجانب المظلم تصبح أكبر من الجانب المقابل للضوء فينحني الساق نحو الضوء',
+                        'مستقبلات التحفيز للضوء توجد في القمة النامية',
+                        'انقسام الخلايا بشكل متزايد على الجانب المظلم هو السبب الرئيسي لانحناء الساق أو انخفاض حجم خلايا الجانب المضيء',
+                        'الرسالة الصادرة من القمة النامية ذات طبيعة كيميائية'
+                    ],
+                    correct: 2,
+                    explanation: 'لا تدعم الأدلة اعتبار زيادة انقسام الخلايا في الجانب المظلم أو انخفاض حجم الخلايا المعرضة للضوء سبباً رئيسياً للانحناء، بل إن استطالة الخلايا غير المتكافئة هي الأساس في هذه التجارب.'
+                },
+                {
+                    id: 4,
+                    type: 'اختيار من متعدد',
+                    question: 'لماذا ينحني ساق البادرة السليمة نحو مصدر الضوء الواقع على جانب واحد؟',
+                    options: [
+                        'لأن خلايا الجانب المعرض للضوء تستطيل أكثر من خلايا الجانب المظلم',
+                        'لأن الجانب المظلم يصبح أطول من الجانب المقابل للضوء نتيجة استطالة الخلايا بفعل الرسول الكيميائي',
+                        'لأن الساق يبحث عن الظل ويبتعد عن الضوء',
+                        'لأن الجذور تسحب القمة النامية نحو الضوء'
+                    ],
+                    correct: 1,
+                    explanation: 'عندما يكون تأثير الرسول الكيميائي المحفز للاستطالة أعلى في الجانب المظلم منه في الجانب المقابل للضوء، يصبح الجانب المظلم أطول فينحني الساق باتجاه الضوء.'
+                },
+                {
+                    id: 5,
+                    type: 'تفكير ناقد',
+                    question: 'ماذا يحدث إذا وُضعت غطاء معتم يغطي القمة النامية فقط لبادرة عشب مع تعريض باقي الساق للضوء من جانب واحد؟',
+                    options: [
+                        'ينحني الساق بزاوية حادة نحو الضوء',
+                        'لا يستجيب الساق بالانحناء نحو الضوء لأن مستقبلات التحفيز للضوء توجد في القمة النامية',
+                        'يتحول الساق إلى جذر ينمو للأسفل',
+                        'تتضاعف سرعة انقسام الخلايا في القمة المغطاة'
+                    ],
+                    correct: 1,
+                    explanation: 'توجد مستقبلات التحفيز للضوء في القمة النامية، لذا فإن حجب الضوء عنها يمنع بدء الاستجابة الانتحائية الموجهة بالضوء.'
+                },
+                {
+                    id: 6,
+                    type: 'تحليل استنتاجات',
+                    question: 'ما الدليل المباشر على أن الرسالة الموجهة من القمة النامية هي «مادة كيميائية»؟',
+                    options: [
+                        'قدرة الرسالة على الانتقال عبر مادة صلبة تحتوي على الماء والبروتين مثل الجيلاتين أو الآجار',
+                        'تغير لون أوراق النبات إلى اللون الأحمر',
+                        'توقف النبات عن امتصاص الماء من التربة',
+                        'زيادة سمك طبقة الميكا المعدنية'
+                    ],
+                    correct: 0,
+                    explanation: 'مرور الإشارة عبر الجيلاتين أو الآجار (الذي يحتوي على الماء والبروتين) دون اتصال مباشر بين خلايا القمة وخلايا الساق السفلى يؤكد الطبيعة الكيميائية للرسول.'
+                },
+                {
+                    id: 7,
+                    type: 'تفكير ناقد',
+                    question: 'إذا أُدخل حاجز من «الميكا» بين القمة النامية وقاعدة الساق في بادرة تتعرض للضوء من جانب واحد، فما النتيجة المتوقعة؟',
+                    options: [
+                        'ينحني الساق نحو الضوء أسرع من البادرة السليمة',
+                        'يُمنع انتقال الرسول الكيميائي عبر الميكا غير المنفذة فلا يحدث الانحناء المعتاد نحو الضوء',
+                        'تتحول الميكا إلى مادة غذائية تغذي القمة النامية',
+                        'ينمو الساق أفقياً نحو مصدر الضوء'
+                    ],
+                    correct: 1,
+                    explanation: 'الميكا معدن مكوّن من رقائق رفيعة غير منفذة، فتعمل كحاجز يعيق انتقال الرسول الكيميائي من القمة النامية إلى منطقة الاستجابة في الساق.'
+                }
+            ];
+
+            let quizScore = 0;
+            let quizAnsweredCount = 0;
+            const quizAnsweredMap = {};
+
+            const quizContainer = document.getElementById('quiz-questions-container');
+            const quizScoreText = document.getElementById('quiz-score-text');
+            const quizSummaryCard = document.getElementById('quiz-summary-card');
+            const summaryIconBadge = document.getElementById('summary-icon-badge');
+            const summaryHeading = document.getElementById('summary-heading');
+            const summaryDescription = document.getElementById('summary-description');
+
+            function buildQuiz() {
+                quizScore = 0;
+                quizAnsweredCount = 0;
+                for (const key in quizAnsweredMap) delete quizAnsweredMap[key];
+
+                quizScoreText.textContent = `0 / ${assessmentQuestions.length}`;
+                quizSummaryCard.classList.add('hidden');
+                quizContainer.innerHTML = '';
+
+                assessmentQuestions.forEach((q, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between';
+
+                    const optionsMarkup = q.options.map((opt, optIdx) => `
+                        <button
+                            type="button"
+                            data-qid="${q.id}"
+                            data-opt="${optIdx}"
+                            class="q-option-btn w-full text-right px-4 py-2.5 rounded-xl border-2 border-slate-200 bg-slate-50/70 hover:bg-emerald-50 hover:border-emerald-400 text-slate-800 text-xs sm:text-sm font-bold transition flex items-center justify-between gap-2"
+                        >
+                            <span>${opt}</span>
+                            <span class="q-mark font-black text-base"></span>
+                        </button>
+                    `).join('');
+
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <div class="flex items-center gap-2">
+                                    <span class="bg-emerald-100 text-emerald-900 text-xs font-extrabold px-2.5 py-1 rounded-lg">سؤال ${idx + 1} من ${assessmentQuestions.length}</span>
+                                    <span class="bg-slate-100 text-slate-600 text-[11px] font-bold px-2 py-0.5 rounded-md">${q.type}</span>
+                                </div>
+                                <span id="q-state-${q.id}" class="text-xs font-bold text-slate-400">اختر إجابة</span>
+                            </div>
+                            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base leading-relaxed mb-4">${q.question}</h3>
+                            <div class="space-y-2" id="q-group-${q.id}">
+                                ${optionsMarkup}
+                            </div>
+                        </div>
+                        <div id="q-feedback-${q.id}" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+                    `;
+
+                    quizContainer.appendChild(card);
+                });
+
+                document.querySelectorAll('.q-option-btn').forEach(btn => {
+                    btn.addEventListener('click', evaluateAnswer);
+                });
+            }
+
+            function evaluateAnswer(e) {
+                const btn = e.currentTarget;
+                const qId = parseInt(btn.getAttribute('data-qid'), 10);
+                const chosen = parseInt(btn.getAttribute('data-opt'), 10);
+
+                if (quizAnsweredMap[qId] !== undefined) return;
+                quizAnsweredMap[qId] = chosen;
+                quizAnsweredCount++;
+
+                const qData = assessmentQuestions.find(item => item.id === qId);
+                const correct = chosen === qData.correct;
+                if (correct) quizScore++;
+
+                quizScoreText.textContent = `${quizScore} / ${assessmentQuestions.length}`;
+
+                const groupBtns = document.querySelectorAll(`#q-group-${qId} .q-option-btn`);
+                groupBtns.forEach((b, i) => {
+                    b.disabled = true;
+                    b.classList.remove('hover:bg-emerald-50', 'hover:border-emerald-400');
+                    const mark = b.querySelector('.q-mark');
+
+                    if (i === qData.correct) {
+                        b.classList.remove('border-slate-200', 'bg-slate-50/70');
+                        b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-950');
+                        mark.textContent = '✓';
+                        mark.classList.add('text-emerald-600');
+                    } else if (i === chosen && !correct) {
+                        b.classList.remove('border-slate-200', 'bg-slate-50/70');
+                        b.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-950');
+                        mark.textContent = '✕';
+                        mark.classList.add('text-rose-600');
+                    } else {
+                        b.classList.add('opacity-55');
+                    }
+                });
+
+                const stateEl = document.getElementById(`q-state-${qId}`);
+                stateEl.textContent = correct ? 'إجابة صحيحة ✓' : 'إجابة غير صحيحة ✕';
+                stateEl.className = correct ? 'text-xs font-extrabold text-emerald-600' : 'text-xs font-extrabold text-rose-600';
+
+                const feedbackEl = document.getElementById(`q-feedback-${qId}`);
+                feedbackEl.classList.remove('hidden');
+                if (correct) {
+                    feedbackEl.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-950');
+                    feedbackEl.innerHTML = `<strong class="text-emerald-700">✓ شرح علمي:</strong> ${qData.explanation}`;
+                } else {
+                    feedbackEl.classList.add('bg-amber-50', 'border-amber-200', 'text-slate-800');
+                    feedbackEl.innerHTML = `<strong class="text-amber-800">💡 شرح علمي:</strong> ${qData.explanation}`;
+                }
+
+                if (quizAnsweredCount === assessmentQuestions.length) {
+                    quizSummaryCard.classList.remove('hidden');
+                    const pct = Math.round((quizScore / assessmentQuestions.length) * 100);
+                    if (pct >= 85) {
+                        summaryIconBadge.textContent = '★';
+                        summaryIconBadge.className = 'w-12 h-12 rounded-2xl bg-emerald-600 text-white font-black text-2xl flex items-center justify-center shadow';
+                        summaryHeading.textContent = `ممتاز جداً! نتيجتك ${quizScore} من ${assessmentQuestions.length} (${pct}%)`;
+                        summaryDescription.textContent = 'لقد أتقنت تجارب داروين والعلماء وآلية الانتحاء الضوئي وتحليل الاستنتاجات العلمية بدقة عالية.';
+                    } else if (pct >= 55) {
+                        summaryIconBadge.textContent = '✓';
+                        summaryIconBadge.className = 'w-12 h-12 rounded-2xl bg-amber-500 text-white font-black text-2xl flex items-center justify-center shadow';
+                        summaryHeading.textContent = `جيد جداً! نتيجتك ${quizScore} من ${assessmentQuestions.length} (${pct}%)`;
+                        summaryDescription.textContent = 'أداء جيد، يمكنك مراجعة لوحة تحليل الاستنتاجات والشروحات العلمية أعلاه ثم إعادة المحاولة.';
+                    } else {
+                        summaryIconBadge.textContent = '!';
+                        summaryIconBadge.className = 'w-12 h-12 rounded-2xl bg-emerald-700 text-white font-black text-2xl flex items-center justify-center shadow';
+                        summaryHeading.textContent = `نتيجتك ${quizScore} من ${assessmentQuestions.length} (${pct}%)`;
+                        summaryDescription.textContent = 'جرّب التجارب التفاعلية في المختبر الحي واطلع على تحليل الاستنتاجات ثم أعد الاختبار.';
+                    }
+                }
+            }
+
+            document.getElementById('btn-reset-quiz').addEventListener('click', buildQuiz);
+            document.getElementById('btn-retake-quiz-bottom').addEventListener('click', buildQuiz);
+
+            buildQuiz();
+        });
+    </script>
+</body>
+</html>
